@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Secure Admin Portal for Digi Learners Digital Marketing Institute — manage demo class bookings and admission inquiries." />
+  <title>Admin Portal | Digi Learners Digital Marketing Institute</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" aria-label="Digi Learners Home">
+        <span class="logo-mark">DL</span>
+        <span class="logo-text">Digi <span>Learners</span></span>
+      </a>
+
+      <nav class="nav" id="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="courses.html" class="nav-link">Courses</a></li>
+          <li><a href="trainers.html" class="nav-link">Our Trainers</a></li>
+          <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+          <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary nav-cta">Book Free Demo</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE HERO ==================== -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Admin Portal</span>
+        </div>
+        <h1 class="section-title">Digi Learners <span class="text-sky">Admin Booking System</span></h1>
+        <p class="section-subtitle">
+          Securely sign in to manage demo class bookings, admission inquiries, statuses, and counselor notes.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN CONTENT ==================== -->
+    <section class="section admin-section">
+      <div class="container">
+
+        <!-- Setup Reminder Banner (Shown only when supabase-config.js still has placeholders) -->
+        <div class="admin-alert hidden" id="supabase-setup-alert" role="alert">
+          <strong>Supabase Configuration Required:</strong> Please open
+          <code>js/supabase-config.js</code> and paste your Digi Learners Supabase
+          <strong>Project URL</strong> and <strong>Publishable Key</strong> before signing in.
+        </div>
+
+        <!-- ========== 1. ADMIN LOGIN VIEW ========== -->
+        <div class="admin-login-wrapper" id="admin-login-section">
+          <div class="contact-form-card admin-login-card">
+            <span class="section-tag">Authorized Staff Only</span>
+            <h3>Admin Sign In</h3>
+            <p class="section-text" style="margin-bottom: 22px;">
+              Sign in with your Supabase Auth email and password. Access is verified against <code>public.admin_users</code>.
+            </p>
+
+            <form id="admin-login-form" novalidate>
+              <div class="form-group">
+                <label for="admin-email">Admin Email *</label>
+                <input
+                  type="email"
+                  id="admin-email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="admin@digilearners.in"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="admin-password">Password *</label>
+                  <button type="button" class="link-btn" id="show-forgot-password-btn">
+                    Forgot Password?
+                  </button>
+                </div>
+                <div class="password-input-wrap">
+                  <input
+                    type="password"
+                    id="admin-password"
+                    name="password"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    id="toggle-password-btn"
+                    aria-label="Show or hide password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="admin-login-btn">
+                Sign In to Dashboard
+              </button>
+
+              <p class="form-status" id="admin-auth-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- ========== 1B. FORGOT PASSWORD VIEW (Hidden by default) ========== -->
+        <div class="admin-login-wrapper hidden" id="admin-forgot-section">
+          <div class="contact-form-card admin-login-card">
+            <span class="section-tag">Account Recovery</span>
+            <h3>Forgot Admin Password</h3>
+            <p class="section-text" style="margin-bottom: 22px;">
+              Enter your registered Admin email address. We will send you a secure password recovery link via Supabase Auth.
+            </p>
+
+            <form id="admin-forgot-form" novalidate>
+              <div class="form-group">
+                <label for="forgot-email">Admin Email *</label>
+                <input
+                  type="email"
+                  id="forgot-email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="admin@digilearners.in"
+                  required
+                />
+              </div>
+
+              <div class="auth-btn-stack">
+                <button type="submit" class="btn btn-primary btn-full" id="send-recovery-btn">
+                  Send Recovery Email
+                </button>
+                <button type="button" class="btn btn-outline btn-full" id="back-to-login-btn">
+                  Back to Sign In
+                </button>
+              </div>
+
+              <p class="form-status" id="admin-forgot-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- ========== 1C. SET NEW PASSWORD VIEW (Shown on PASSWORD_RECOVERY) ========== -->
+        <div class="admin-login-wrapper hidden" id="admin-reset-section">
+          <div class="contact-form-card admin-login-card">
+            <span class="section-tag">Password Recovery</span>
+            <h3>Set New Password</h3>
+            <p class="section-text" style="margin-bottom: 22px;">
+              Create a strong new password for your Digi Learners Admin account.
+            </p>
+
+            <form id="admin-reset-form" novalidate>
+              <div class="form-group">
+                <label for="new-password">New Password *</label>
+                <div class="password-input-wrap">
+                  <input
+                    type="password"
+                    id="new-password"
+                    name="new_password"
+                    autocomplete="new-password"
+                    placeholder="Minimum 8 characters"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    id="toggle-new-password-btn"
+                    aria-label="Show or hide new password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <span class="field-hint">Use at least 8 characters.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="confirm-password">Confirm New Password *</label>
+                <div class="password-input-wrap">
+                  <input
+                    type="password"
+                    id="confirm-password"
+                    name="confirm_password"
+                    autocomplete="new-password"
+                    placeholder="Re-enter your new password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    id="toggle-confirm-password-btn"
+                    aria-label="Show or hide confirm password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="update-password-btn">
+                Update Password
+              </button>
+
+              <p class="form-status" id="admin-reset-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- ========== 2. ADMIN DASHBOARD VIEW (Hidden until verified) ========== -->
+        <div class="admin-dashboard hidden" id="admin-dashboard-section">
+
+          <!-- Top Admin Info Bar -->
+          <div class="admin-topbar">
+            <div>
+              <span class="section-tag">Verified Admin Session</span>
+              <h2 class="admin-welcome">Welcome, <span id="admin-name-display">Admin</span></h2>
+              <p class="admin-meta-line">
+                <span id="admin-email-display"></span> • Role: <strong id="admin-role-display">admin</strong>
+              </p>
+            </div>
+            <div class="admin-topbar-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="refresh-bookings-btn">Refresh Bookings</button>
+              <button type="button" class="btn btn-dark btn-sm" id="admin-logout-btn">Sign Out</button>
+            </div>
+          </div>
+
+          <!-- KPI Summary Cards -->
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <span>Total Bookings</span>
+              <strong id="stat-total">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span>Pending Action</span>
+              <strong id="stat-pending" class="text-sky">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span>Demo Class Bookings</span>
+              <strong id="stat-demo">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span>Enrolled Students</span>
+              <strong id="stat-enrolled">0</strong>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="admin-filters-bar">
+            <div class="form-group">
+              <label for="filter-type">Booking Type</label>
+              <select id="filter-type">
+                <option value="all">All Types</option>
+                <option value="demo_class">Demo Class Booking</option>
+                <option value="admission_inquiry">Admission Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-status">Booking Status</label>
+              <select id="filter-status">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="contacted">Contacted</option>
+                <option value="demo_scheduled">Demo Scheduled</option>
+                <option value="enrolled">Enrolled</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-course">Course</label>
+              <select id="filter-course">
+                <option value="all">All Courses</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-search">Search Student / Phone / Email</label>
+              <input type="search" id="filter-search" placeholder="Search name, phone, email..." />
+            </div>
+          </div>
+
+          <!-- Dashboard Feedback Banner -->
+          <p class="form-status" id="admin-dashboard-status" role="status" aria-live="polite"></p>
+
+          <!-- Bookings Container -->
+          <div class="admin-bookings-list" id="admin-bookings-list">
+            <p class="admin-empty-state">Loading bookings...</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-mark">DL</span>
+          <span class="logo-text">Digi <span>Learners</span></span>
+        </a>
+        <p>
+          Empowering Indian students and professionals with practical digital marketing skills, live campaign experience, and career mentorship.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="trainers.html">Our Trainers</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li>
+            <a href="admin.html" class="footer-admin-link">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Admin Login</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Popular Courses</h4>
+        <ul>
+          <li><a href="courses.html">Digital Marketing Mastery</a></li>
+          <li><a href="courses.html">SEO Specialist</a></li>
+          <li><a href="courses.html">Meta &amp; Google Ads</a></li>
+          <li><a href="courses.html">Social Media Marketing</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span id="year"></span> Digi Learners Institute. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
